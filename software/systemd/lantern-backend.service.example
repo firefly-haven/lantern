@@ -1,0 +1,19 @@
+[Unit]
+Description=Lantern backend and control UI
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=@LANTERN_USER@
+Group=@LANTERN_USER@
+WorkingDirectory=@SOFTWARE_DIR@
+ExecStart=@SOFTWARE_DIR@/.venv/bin/uvicorn lantern.main:app --app-dir @SOFTWARE_DIR@/backend --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

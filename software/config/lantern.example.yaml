@@ -1,0 +1,23 @@
+# Copy this file to lantern.yaml before running Lantern.
+# The values below are prototype defaults, not validated physical calibration.
+surfaces:
+  desk:
+    channel: clock
+    gravity_vector: null # TODO: populate through a future calibration workflow.
+  wall:
+    channel: status
+    gravity_vector: null # TODO: populate through a future calibration workflow.
+  ceiling:
+    channel: clock
+    gravity_vector: null # TODO: populate through a future calibration workflow.
+display:
+  width: 1280
+  height: 800
+  fade_ms: 250
+motion:
+  gyro_threshold: 0.35 # TODO: replace with a threshold derived from measured noise/motion data.
+  settle_ms: 400
+pose:
+  confidence_threshold: 0.90
+  sample_window_ms: 500
+  hysteresis: 0.03
