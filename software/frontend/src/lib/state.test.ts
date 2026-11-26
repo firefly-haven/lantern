@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { initialState, reduceLanternEvent } from './state';
+import { initialState, reduceLanternEvent, warpStyle } from './state';
 
 describe('reduceLanternEvent', () => {
   it('updates live IMU telemetry', () => {
@@ -36,5 +36,16 @@ describe('reduceLanternEvent', () => {
     expect(state.blanked).toBe(false);
     expect(state.pose).toBe('desk');
     expect(state.channel).toBe('clock');
+  });
+
+  it('carries the keystone warp and vision overlay', () => {
+    const state = reduceLanternEvent(initialState, {
+      ...initialState, state: 'SCANNING', overlay: { id: 4, pattern: 'gray-x-0-p', url: '/api/vision/patterns/gray-x-0-p.png' }
+    });
+    expect(state.overlay?.id).toBe(4);
+    const shown = reduceLanternEvent(state, { ...state, state: 'DISPLAYING', overlay: null, warp: 'matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1)' });
+    expect(shown.overlay).toBeNull();
+    expect(warpStyle(shown.warp, 1280, 800)).toContain('transform:matrix3d(');
+    expect(warpStyle(null, 1280, 800)).toBe('width:1280px;height:800px;');
   });
 });

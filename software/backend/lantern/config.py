@@ -13,9 +13,21 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "ceiling": {"channel": "clock", "gravity_vector": None},
     },
     "display": {"width": 1280, "height": 800, "fade_ms": 250},
-    "motion": {"gyro_threshold": 0.35, "settle_ms": 400},
+    # auto: drive MOVING/settle from the IMU gyro (enable after measuring thresholds on the arm)
+    "motion": {"gyro_threshold": 0.35, "settle_ms": 400, "auto": False, "gyro_threshold_dps": 20.0, "still_ms": 300},
     "pose": {"confidence_threshold": 0.90, "sample_window_ms": 500, "hysteresis": 0.03},
 }
+
+
+def _plain(value: Any) -> Any:
+    """Convert numpy scalars/arrays (from the vision code) into YAML-safe builtins."""
+    if isinstance(value, dict):
+        return {k: _plain(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_plain(v) for v in value]
+    if hasattr(value, "dtype") and hasattr(value, "tolist"):
+        return _plain(value.tolist())
+    return value
 
 
 class ConfigStore:
@@ -37,7 +49,7 @@ class ConfigStore:
 
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(yaml.safe_dump(self.data, sort_keys=False), encoding="utf-8")
+        self.path.write_text(yaml.safe_dump(_plain(self.data), sort_keys=False), encoding="utf-8")
 
     def set_channel(self, surface: str, channel: str) -> None:
         if surface not in self.data["surfaces"]:

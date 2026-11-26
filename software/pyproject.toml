@@ -1,6 +1,6 @@
 [project]
 name = "lantern"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local-first projection appliance"
 requires-python = ">=3.11"
 dependencies = [
@@ -8,6 +8,8 @@ dependencies = [
   "uvicorn[standard]>=0.35,<1",
   "pyyaml>=6.0,<7",
   "smbus2>=0.5,<1",
+  "numpy>=1.26",
+  "opencv-python-headless>=4.9,<5",
 ]
 
 [dependency-groups]

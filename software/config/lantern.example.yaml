@@ -17,7 +17,14 @@ display:
 motion:
   gyro_threshold: 0.35 # TODO: replace with a threshold derived from measured noise/motion data.
   settle_ms: 400
+  auto: false # IMU-driven motion detection; enable only after measuring gyro_threshold_dps on the arm.
+  gyro_threshold_dps: 20.0
+  still_ms: 300
 pose:
   confidence_threshold: 0.90
   sample_window_ms: 500
   hysteresis: 0.03
+# V0.2 camera vision (not yet hardware-tested). Uncomment on a Pi with a camera and focus servo:
+# vision:
+#   camera: {driver: picamera2, width: 1280, height: 720}
+#   servo: {driver: sysfs, chip: 0, channel: 0}

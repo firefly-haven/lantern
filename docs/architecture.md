@@ -9,11 +9,12 @@ Lantern is a local web application split into backend, frontend, hardware I/O, s
 3. `software/backend/lantern/main.py` exposes HTTP APIs, a WebSocket endpoint, and the built frontend.
 4. `software/frontend/src/App.svelte` maintains a WebSocket connection and selects the control or display route.
 5. `/display` renders a black-safe projector view; `/control` exposes simulation, channel assignment, and hardware telemetry.
-6. YAML configuration stores display dimensions, surface assignments, and future calibration values.
+6. `software/backend/lantern/vision/` runs the V0.2 settle pipeline (identify → reuse or structured-light scan → keystone warp → autofocus) and exposes surface enrolment and rig self-calibration. Pattern frames are shown by `/display` and acknowledged over the WebSocket before capture.
+7. YAML configuration stores display dimensions, surface assignments, and future calibration values.
 
 ## Current boundary
 
-The physical IMU is sampled, but its readings do not yet drive the runtime state machine. Motion and pose transitions currently enter through simulation endpoints. This separation is intentional: calibration, filtering, threshold selection, classification, hysteresis, and sensor-failure handling remain TODOs.
+The physical IMU is sampled. Its gyro can optionally drive moving/settled transitions (`motion.auto`, off by default until thresholds are measured), and its gravity vector gates V0.2 surface recognition. Pose transitions otherwise still enter through simulation endpoints, and the vision pipeline has only run against a simulated camera and projector. This separation is intentional: calibration, filtering, threshold selection, classification, hysteresis, and sensor-failure handling remain TODOs.
 
 ## Deployment
 
