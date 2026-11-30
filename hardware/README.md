@@ -9,4 +9,6 @@ The tested prototype combines:
 
 See [`BOM.md`](BOM.md) and [`wiring.md`](wiring.md).
 
-No Lantern-specific CAD, dimensioned drawings, enclosure files, or electrical schematics were found in the existing project. **TODO:** add independently created mechanical files and assembly documentation after confirming ownership and publication rights. Do not copy Nord Projects' mechanical assets without following their license and attribution requirements.
+## CAD (V0.2 head)
+
+Original, independently modelled parts live in [`cad/`](cad/). See [`cad/README.md`](cad/README.md).
